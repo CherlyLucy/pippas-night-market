@@ -255,6 +255,11 @@ document.addEventListener('click', (event) => {
       beginScene(scene.id, 'easy', 'endless');
       break;
     }
+    case 'rush': {
+      const scene = SCENES[Math.floor(Math.random() * SCENES.length)];
+      beginScene(scene.id, 'hard', 'rush');
+      break;
+    }
     case 'howto': showOverlay('howto'); break;
     case 'close-overlay': showOverlay(game.screen === 'playing' ? null : 'map'); break;
     case 'hint': requestHint(); break;
@@ -322,16 +327,17 @@ function stageScreenshot(params) {
   const difficulty = params.get('difficulty') ?? 'normal';
   if (shot === 'map') {
     progress = {
-      stars: { 'market:normal': 3, 'bakery:normal': 2, 'greenhouse:normal': 3, 'bookshop:normal': 1 },
-      bestScore: { 'market:normal': 2140, 'bakery:normal': 1610, 'greenhouse:normal': 1985, 'bookshop:normal': 1240 },
+      stars: { 'market:normal': 3, 'bakery:normal': 2, 'greenhouse:normal': 3, 'bookshop:normal': 1, 'harbour:normal': 2, 'festival:normal': 3 },
+      bestScore: { 'market:normal': 2140, 'bakery:normal': 1610, 'greenhouse:normal': 1985, 'bookshop:normal': 1240, 'harbour:normal': 1730, 'festival:normal': 2215 },
       dailyDone: null,
+      catsFound: ['market', 'greenhouse', 'harbour', 'festival'],
     };
     startScene(game, 'market', 'normal');
     renderGame();
     showOverlay('map');
     return;
   }
-  startScene(game, sceneId, difficulty);
+  startScene(game, sceneId, difficulty, params.get('mode') ?? 'campaign');
   const foundCount = Number(params.get('found') ?? (shot === 'complete' ? game.differences.length : 4));
   game.differences.slice(0, foundCount).forEach((d) => game.found.add(d.id));
   game.score = Number(params.get('score') ?? 1250);

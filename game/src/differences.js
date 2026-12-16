@@ -1,4 +1,4 @@
-// differences.js — the campaign catalogue: six scenes, twelve hand-placed
+// differences.js — the campaign catalogue: eight scenes, twelve hand-placed
 // differences each. Difficulty slices the list: easy plays the first 7,
 // normal the first 10, hard all 12 (the last ones are the subtlest).
 // x/y/r are in the 640x560 scene space and double as the click target.
@@ -6,6 +6,7 @@
 import { renderNightMarket } from './scenes-market.js';
 import { renderBakery, renderBookshop } from './scenes-interior.js';
 import { renderGreenhouse, renderHarbour, renderStation } from './scenes-nature.js';
+import { renderWorkshop, renderFestival } from './scenes-festival.js';
 
 const diff = (id, x, y, r, label) => ({ id, x, y, r, label });
 
@@ -130,6 +131,45 @@ export const SCENES = [
       diff('st-lantern', 448, 150, 38, 'A paper lantern changed colour'),
     ],
   },
+  {
+    id: 'workshop', title: 'The Toy Workshop', place: 'Tinker Lane',
+    blurb: 'A rocket, a robot and a teddy who changes his bow tie.',
+    accent: '#ffb03a', render: renderWorkshop,
+    differences: [
+      diff('toy-sign', 320, 110, 56, 'The workshop sign changed'),
+      diff('toy-rocket', 104, 258, 46, 'The rocket changed colour'),
+      diff('toy-teddy', 340, 258, 48, "The teddy's bow tie changed colour"),
+      diff('toy-train', 486, 278, 50, 'The train carriage changed colour'),
+      diff('toy-clock', 556, 118, 46, 'The workshop clock tells a different time'),
+      diff('toy-drum', 262, 408, 46, 'The drum changed colour'),
+      diff('toy-horse', 518, 398, 52, "The rocking horse's mane changed colour"),
+      diff('toy-robot', 222, 240, 42, "The robot's eyes went dark"),
+      diff('toy-kite', 576, 240, 40, 'The kite changed colour'),
+      diff('toy-blocks', 118, 386, 38, 'A letter block vanished from the stack'),
+      diff('toy-ball', 388, 420, 38, 'The ball changed its colours'),
+      diff('toy-cat', 84, 512, 44, "The workshop cat's tail drooped"),
+    ],
+  },
+  {
+    id: 'festival', title: 'The Lantern Festival', place: 'Riverside Fair',
+    blurb: 'A ferris wheel, a carousel and lanterns drifting downstream.',
+    accent: '#ff6b81', render: renderFestival,
+    differences: [
+      diff('fest-sign', 214, 172, 56, 'The festival sign changed'),
+      diff('fest-wheel', 517, 332, 44, 'A ferris-wheel cabin went dark'),
+      diff('fest-carousel', 150, 266, 56, 'The carousel roof changed colour'),
+      diff('fest-moon', 88, 82, 44, 'The festival moon shrank'),
+      diff('fest-firework', 302, 88, 46, 'A firework changed colour'),
+      diff('fest-boat', 392, 424, 44, "The boat's lantern went out"),
+      diff('fest-cat', 66, 512, 44, "The festival cat's tail drooped"),
+      diff('fest-flag', 357, 224, 32, 'One bunting flag went dark'),
+      diff('fest-lantern', 252, 492, 36, 'A floating lantern changed colour'),
+      diff('fest-balloons', 566, 388, 42, 'The balloon bunch floated away'),
+      diff('fest-horse', 204, 390, 42, 'A carousel horse vanished'),
+      diff('fest-bulb', 389, 291, 30, 'A ferris-wheel bulb went out'),
+    ],
+  },
+
 ];
 
 export function sceneById(id) {

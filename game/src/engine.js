@@ -8,6 +8,8 @@ export const MAX_HEARTS = 3;
 export const HINTS_PER_SCENE = 3;
 export const HINT_SCORE_COST = 150;
 export const WRONG_TIME_PENALTY = 5;
+export const RUSH_SECONDS = 90;
+export const RUSH_HINTS = 1;
 
 export function createGame() {
   return {
@@ -25,7 +27,7 @@ export function createGame() {
     secondsTotal: 0,
     elapsed: 0,
     lastHintId: null,
-    mode: 'campaign', // campaign | daily | endless
+    mode: 'campaign', // campaign | daily | endless | rush
     endlessRound: 0,
   };
 }
@@ -37,11 +39,11 @@ export function startScene(game, sceneId, difficultyKey = game.difficulty, mode 
   game.differences = activeDifferences(game.scene, difficultyKey);
   game.found = new Set();
   game.hearts = MAX_HEARTS;
-  game.hintsLeft = HINTS_PER_SCENE;
+  game.hintsLeft = mode === 'rush' ? RUSH_HINTS : HINTS_PER_SCENE;
   game.score = 0;
   game.streak = 0;
   game.bestStreak = 0;
-  game.secondsTotal = DIFFICULTIES[difficultyKey].seconds;
+  game.secondsTotal = mode === 'rush' ? RUSH_SECONDS : DIFFICULTIES[difficultyKey].seconds;
   game.secondsLeft = game.secondsTotal;
   game.elapsed = 0;
   game.lastHintId = null;
@@ -85,7 +87,7 @@ export function markAt(game, x, y) {
   game.found.add(hit.id);
   game.streak += 1;
   game.bestStreak = Math.max(game.bestStreak, game.streak);
-  const base = DIFFICULTIES[game.difficulty].scorePerFind;
+  const base = DIFFICULTIES[game.difficulty].scorePerFind * (game.mode === 'rush' ? 2 : 1);
   const multiplier = 1 + Math.min(game.streak - 1, 4) * 0.5; // up to x3 combo
   const points = Math.round(base * multiplier);
   game.score += points;
@@ -156,7 +158,7 @@ export function loadProgress(storage) {
     const raw = storage?.getItem(PROGRESS_KEY);
     if (raw) return JSON.parse(raw);
   } catch { /* private mode etc. — progress is a nicety */ }
-  return { stars: {}, bestScore: {}, dailyDone: null };
+  return { stars: {}, bestScore: {}, dailyDone: null, catsFound: [] };
 }
 
 export function recordResult(progress, game, todayString) {
@@ -164,6 +166,12 @@ export function recordResult(progress, game, todayString) {
   progress.stars[key] = Math.max(progress.stars[key] ?? 0, starRating(game));
   progress.bestScore[key] = Math.max(progress.bestScore[key] ?? 0, game.score);
   if (game.mode === 'daily' && game.screen === 'complete') progress.dailyDone = todayString;
+  // Cat collection: spotting a scene's cat difference banks that cat for good.
+  progress.catsFound ??= [];
+  const cat = game.differences.find((d) => d.id.endsWith('-cat'));
+  if (cat && game.found.has(cat.id) && !progress.catsFound.includes(game.scene.id)) {
+    progress.catsFound.push(game.scene.id);
+  }
   return progress;
 }
 
@@ -173,4 +181,8 @@ export function saveProgress(storage, progress) {
 
 export function totalStars(progress) {
   return Object.values(progress.stars).reduce((sum, n) => sum + n, 0);
+}
+
+export function totalCats(progress) {
+  return (progress.catsFound ?? []).length;
 }

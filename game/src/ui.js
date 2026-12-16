@@ -3,7 +3,7 @@
 // scene previews, and the pause / how-to / celebration overlays.
 
 import { SCENES, DIFFICULTIES } from './differences.js';
-import { remainingCount, formatClock, starRating, totalStars, MAX_HEARTS } from './engine.js';
+import { remainingCount, formatClock, starRating, totalStars, totalCats, MAX_HEARTS } from './engine.js';
 
 export const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -27,7 +27,7 @@ export function renderHud(game) {
   return `
   <div class="hud-left">
     <div class="hud-title">🏮 Pippa's Night Market</div>
-    <div class="hud-scene">${game.scene.title} · ${DIFFICULTIES[game.difficulty].name}${game.mode === 'daily' ? ' · Daily' : game.mode === 'endless' ? ` · Endless ${game.endlessRound + 1}` : ''}</div>
+    <div class="hud-scene">${game.scene.title} · ${DIFFICULTIES[game.difficulty].name}${game.mode === 'daily' ? ' · Daily' : game.mode === 'endless' ? ` · Endless ${game.endlessRound + 1}` : game.mode === 'rush' ? ' · 🏮 Lantern Rush' : ''}</div>
   </div>
   <div class="hud-centre">
     <div class="remaining-counter ${remaining === 0 ? 'remaining-done' : ''}">
@@ -120,15 +120,16 @@ export function renderMap(progress, selectedDifficulty, daily) {
   <div class="map-screen">
     <header class="map-header">
       <h1>🏮 Pippa's Night Market</h1>
-      <p class="map-tagline">A lantern-lit spot-the-difference hunt across six little places.
+      <p class="map-tagline">A lantern-lit spot-the-difference hunt across eight little places — 96 sneaky changes in all.
         Find every change before the lanterns burn down — three wrong guesses and the market closes.</p>
-      <div class="map-total">★ ${totalStars(progress)} / ${SCENES.length * 9} stars collected</div>
+      <div class="map-total">★ ${totalStars(progress)} / ${SCENES.length * 9} stars collected &nbsp;·&nbsp; 🐈 ${totalCats(progress)} / ${SCENES.length} cats spotted</div>
     </header>
     <div class="difficulty-row" role="group" aria-label="Difficulty">${difficultyButtons}</div>
     <div class="scene-grid">${cards}</div>
     <div class="map-actions">
       <button class="big-button" data-action="daily">📅 Daily challenge${progress.dailyDone === daily.today ? ' ✓ done' : ''}<small>${daily.label}</small></button>
       <button class="big-button" data-action="endless">♾ Endless shuffle<small>scene after scene, rising difficulty</small></button>
+      <button class="big-button" data-action="rush">🏮 Lantern Rush<small>12 changes · 90 seconds · double points · 1 hint</small></button>
       <button class="big-button" data-action="howto">❓ How to play<small>lens, hints, streaks &amp; stars</small></button>
     </div>
   </div>`;
@@ -145,6 +146,8 @@ export function renderHowTo() {
       <li>🏮 Stuck? A <b>hint lantern</b> glows around one unfound change — 3 per scene, −150 points each.</li>
       <li>🖱 Hover to raise the <b>2× magnifying lens</b>. Keyboard: arrows/WASD move the reticle, Enter marks, H hints, P pauses.</li>
       <li>★ Finish for one star, keep your hearts and your time for three.</li>
+      <li>🏮 <b>Lantern Rush</b>: a random scene at Eagle difficulty, 90 seconds, double points, one hint.</li>
+      <li>🐈 Every scene hides a cat whose tail droops. Spot all eight to complete the cat collection.</li>
     </ul>
     <button class="big-button" data-action="close-overlay">Back to the market</button>
   </div>`;
