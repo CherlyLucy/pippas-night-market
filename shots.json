@@ -1,0 +1,18 @@
+[
+  {
+    "name": "1-play.jpg",
+    "query": "?shot=play&scene=market&difficulty=normal&found=4&lens=1&score=1250&streak=3&time=96&lensAt=455,385"
+  },
+  {
+    "name": "2-play.jpg",
+    "query": "?shot=play&scene=greenhouse&difficulty=normal&found=3&score=900&streak=2&time=128&hint=1"
+  },
+  {
+    "name": "3-map.jpg",
+    "query": "?shot=map"
+  },
+  {
+    "name": "4-play.jpg",
+    "query": "?shot=play&scene=harbour&difficulty=hard&found=5&lens=1&score=1980&streak=4&time=84&lensAt=372,448"
+  }
+]
